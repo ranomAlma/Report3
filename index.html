@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>استمارة طلب تحضير عرض أسعار</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+      rel="stylesheet"
+    />
+    <link
+
+    
+      href="https://fonts.googleapis.com/css2?family=Cairo&display=swap"
+      rel="stylesheet"
+    />
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: #f8f9fa;
+        padding: 15px;
+      }
+      .form-section {
+        background-color: #ffffff;
+        padding: 25px 20px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+        border-right: 6px solid #0d6efd;
+        transition: box-shadow 0.3s ease;
+      }
+      .form-section:hover {
+        box-shadow: 0 6px 20px rgb(13 110 253 / 0.3);
+      }
+      h2 {
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #0d6efd;
+        text-align: center;
+        text-shadow: 0 0 5px rgb(13 110 253 / 0.4);
+      }
+      h5 {
+        color: #0d6efd;
+        border-bottom: 2px solid #dee2e6;
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+      }
+      label {
+        font-weight: 600;
+        font-size: 14.5px;
+        color: #333;
+      }
+      input.form-control,
+      textarea.form-control {
+        border-radius: 8px;
+        border: 1.5px solid #ced4da;
+        transition: border-color 0.3s ease;
+      }
+      input.form-control:focus,
+      textarea.form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 6px rgb(13 110 253 / 0.25);
+      }
+      /* جدول المعدات */
+      table.table {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgb(0 0 0 / 0.07);
+      }
+      thead.table-light {
+        background-color: #e7f1ff !important;
+        font-weight: 600;
+        color: #0d6efd;
+      }
+      th,
+      td {
+        vertical-align: middle !important;
+        font-size: 14px;
+      }
+      .remove-row {
+        color: #dc3545;
+        cursor: pointer;
+        font-size: 22px;
+        user-select: none;
+        transition: color 0.3s ease;
+      }
+      .remove-row:hover {
+        color: #a71d2a;
+      }
+      .btn-add {
+        border: 2px dashed #0d6efd;
+        color: #0d6efd;
+        background-color: #e7f1ff;
+        border-radius: 50px;
+        padding: 8px 20px;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-add:hover {
+        background-color: #d0e5ff;
+        text-decoration: none;
+      }
+      .btn-send {
+        font-size: 18px;
+        padding: 14px 36px;
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        border: none;
+        color: white;
+        border-radius: 60px;
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.5);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        user-select: none;
+      }
+      .btn-send:hover {
+        background: linear-gradient(135deg, #0056b3, #00aaff);
+        box-shadow: 0 8px 22px rgba(0, 123, 255, 0.7);
+        transform: translateY(-3px);
+      }
+      .btn-send i {
+        font-size: 22px;
+      }
+
+      /* Toast message */
+      #toast {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 300px;
+        max-width: 90%;
+        background-color: #0d6efd;
+        color: white;
+        padding: 16px 26px;
+        border-radius: 50px;
+        box-shadow: 0 6px 20px rgba(13, 110, 253, 0.7);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 16.5px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 1050;
+        user-select: none;
+      }
+      #toast.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #toast.error {
+        background-color: #dc3545;
+        box-shadow: 0 6px 20px rgba(220, 53, 69, 0.7);
+      }
+      #toast i {
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 991.98px) {
+        .form-section {
+          padding: 20px 15px;
+        }
+        h5 {
+          font-size: 18px;
+        }
+        table.table th,
+        table.table td {
+          font-size: 13px;
+          padding: 8px 6px;
+        }
+        .btn-send {
+          font-size: 16px;
+          padding: 12px 28px;
+        }
+        .btn-add {
+          font-size: 15px;
+          padding: 7px 18px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        body {
+          padding: 12px 10px;
+        }
+        h2 {
+          font-size: 24px;
+          margin-bottom: 20px;
+        }
+        .form-section {
+          padding: 15px 12px;
+          border-right: 4px solid #0d6efd;
+        }
+        label {
+          font-size: 13px;
+        }
+        input.form-control,
+        textarea.form-control {
+          font-size: 14px;
+          padding: 8px 10px;
+        }
+        table.table thead {
+          display: none; /* اخفاء رأس الجدول في الجوال */
+        }
+        table.table tbody tr {
+          display: block;
+          margin-bottom: 20px;
+          border-radius: 12px;
+          background: #f9f9f9;
+          box-shadow: 0 2px 8px rgb(0 0 0 / 0.05);
+          padding: 12px 15px;
+        }
+        table.table tbody tr td {
+          display: flex;
+          justify-content: space-between;
+          padding: 6px 0;
+          font-size: 14px;
+          border: none;
+          border-bottom: 1px solid #ddd;
+        }
+        table.table tbody tr td:last-child {
+          justify-content: center;
+          border-bottom: none;
+          padding-top: 10px;
+        }
+        table.table tbody tr td::before {
+          content: attr(data-label);
+          font-weight: 600;
+          color: #0d6efd;
+          flex-basis: 40%;
+          text-align: right;
+        }
+        .remove-row {
+          font-size: 26px;
+        }
+        .btn-send {
+          width: 100%;
+          font-size: 18px;
+          padding: 14px 0;
+        }
+        .btn-add {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  
+  <script>
+  (function () {
+    emailjs.init("9M3Lt0Y6PUHyiLHZ1");
+  })();
+
+  const fieldsToRemember = [
+    "company_name",
+    "contact_name",
+    "quote_number",
+    "quote_date",
+    "representative",
+    "expected_date",
+    "intro",
+    "rep_notes"
+  ];
+
+  function enableFieldMemory() {
+    fieldsToRemember.forEach((field) => {
+      const input = document.getElementById(field);
+      if (input) {
+        input.value = localStorage.getItem(field) || "";
+        input.addEventListener("input", () => {
+          localStorage.setItem(field, input.value);
+        });
+      }
+    });
+  }
+
+  function saveTableToLocalStorage() {
+    const rows = [];
+    document.querySelectorAll(".item-row").forEach((row) => {
+      rows.push({
+        item: row.querySelector("[name='item[]']").value,
+        partNo: row.querySelector("[name='partNo[]']").value,
+        desc: row.querySelector("[name='desc[]']").value,
+        qty: row.querySelector("[name='qty[]']").value,
+        price: row.querySelector("[name='price[]']").value,
+        discount: row.querySelector("[name='discount[]']").value,
+        currency: row.querySelector("[name='currency[]']").value,
+      });
+    });
+    localStorage.setItem("quote_items", JSON.stringify(rows));
+  }
+
+  function loadTableFromLocalStorage() {
+    const saved = localStorage.getItem("quote_items");
+    const table = document.getElementById("itemsTableBody");
+    table.innerHTML = "";
+    if (saved) {
+      const items = JSON.parse(saved);
+      items.forEach((item) => {
+        const row = document.createElement("tr");
+        row.classList.add("item-row");
+        row.innerHTML = `
+          <td data-label="Item"><input type="text" class="form-control" name="item[]" value="${item.item}" required></td>
+          <td data-label="Part No"><input type="text" class="form-control" name="partNo[]" value="${item.partNo}" required></td>
+          <td data-label="Description"><input type="text" class="form-control" name="desc[]" value="${item.desc}" required></td>
+          <td data-label="Qty"><input type="number" min="1" class="form-control" name="qty[]" value="${item.qty}" required></td>
+          <td data-label="Unit Price"><input type="number" min="0" step="0.01" class="form-control" name="price[]" value="${item.price}" required></td>
+          <td data-label="Dis%"><input type="number" min="0" max="100" step="0.01" class="form-control" name="discount[]" value="${item.discount}" required></td>
+          <td data-label="Currency"><input type="text" class="form-control" name="currency[]" value="${item.currency}" required></td>
+          <td data-label="حذف" class="text-center"><span class="remove-row" onclick="removeRow(this)">&times;</span></td>
+        `;
+        row.querySelectorAll("input").forEach((input) =>
+          input.addEventListener("input", saveTableToLocalStorage)
+        );
+        table.appendChild(row);
+      });
+    } else {
+      addRow();
+    }
+  }
+
+  function addRow() {
+    const table = document.getElementById("itemsTableBody");
+    const row = document.createElement("tr");
+    row.classList.add("item-row");
+    row.innerHTML = `
+      <td data-label="Item"><input type="text" class="form-control" name="item[]" required></td>
+      <td data-label="Part No"><input type="text" class="form-control" name="partNo[]" required></td>
+      <td data-label="Description"><input type="text" class="form-control" name="desc[]" required></td>
+      <td data-label="Qty"><input type="number" min="1" class="form-control" name="qty[]" required></td>
+      <td data-label="Unit Price"><input type="number" min="0" step="0.01" class="form-control" name="price[]" required></td>
+      <td data-label="Dis%"><input type="number" min="0" max="100" step="0.01" class="form-control" name="discount[]" required></td>
+      <td data-label="Currency"><input type="text" class="form-control" name="currency[]" required></td>
+      <td data-label="حذف" class="text-center"><span class="remove-row" onclick="removeRow(this)">&times;</span></td>
+    `;
+    row.querySelectorAll("input").forEach((input) =>
+      input.addEventListener("input", saveTableToLocalStorage)
+    );
+    table.appendChild(row);
+    saveTableToLocalStorage();
+  }
+
+  function removeRow(el) {
+    const row = el.closest("tr");
+    row.remove();
+    saveTableToLocalStorage();
+    if (document.querySelectorAll(".item-row").length === 0) {
+      addRow();
+    }
+  }
+
+  function showToast(message, isError = false) {
+    const toast = document.getElementById("toast");
+    toast.innerHTML = "";
+    const icon = document.createElement("i");
+    icon.className = isError
+      ? "fas fa-times-circle"
+      : "fas fa-check-circle";
+    toast.appendChild(icon);
+    const span = document.createElement("span");
+    span.textContent = " " + message;
+    toast.appendChild(span);
+    toast.classList.toggle("error", isError);
+    toast.classList.add("show");
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3500);
+  }
+
+  function sendEmail(e) {
+    const form = document.getElementById("quoteForm");
+    const formData = new FormData(form);
+
+   let itemsHtml = `<table style="width:100%; border-collapse: collapse;">`;
+itemsHtml += `
+  <thead>
+    <tr>
+      <th style="border:1px solid #ccc; padding:10px; background-color:#e7f1ff;">البند</th>
+      <th style="border:1px solid #ccc; padding:10px; background-color:#e7f1ff;">رقم القطعة</th>
+      <th style="border:1px solid #ccc; padding:10px; background-color:#e7f1ff;">الوصف</th>
+      <th style="border:1px solid #ccc; padding:10px; background-color:#e7f1ff;">الكمية</th>
+      <th style="border:1px solid #ccc; padding:10px; background-color:#e7f1ff;">سعر الوحدة</th>
+      <th style="border:1px solid #ccc; padding:10px; background-color:#e7f1ff;">الخصم %</th>
+      <th style="border:1px solid #ccc; padding:10px; background-color:#e7f1ff;">العملة</th>
+    </tr>
+  </thead><tbody>`;
+document.querySelectorAll(".item-row").forEach((row) => {
+  itemsHtml += `<tr>
+    <td style="border:1px solid #ccc; padding:8px;">${row.querySelector("[name='item[]']").value}</td>
+    <td style="border:1px solid #ccc; padding:8px;">${row.querySelector("[name='partNo[]']").value}</td>
+    <td style="border:1px solid #ccc; padding:8px;">${row.querySelector("[name='desc[]']").value}</td>
+    <td style="border:1px solid #ccc; padding:8px;">${row.querySelector("[name='qty[]']").value}</td>
+    <td style="border:1px solid #ccc; padding:8px;">${row.querySelector("[name='price[]']").value}</td>
+    <td style="border:1px solid #ccc; padding:8px;">${row.querySelector("[name='discount[]']").value}</td>
+    <td style="border:1px solid #ccc; padding:8px;">${row.querySelector("[name='currency[]']").value}</td>
+  </tr>`;
+});
+itemsHtml += `</tbody></table>`;
+
+
+const templateParams = {
+  message_html: `
+  <div dir="rtl" style="font-family: 'Cairo', sans-serif; color: #333;">
+    <h2 style="color:#0d6efd; text-align:center;">استمارة طلب تحضير عرض أسعار</h2>
+
+    <table style="width:100%; border-collapse: collapse; margin-bottom: 20px;">
+      <thead>
+        <tr>
+          <th colspan="2" style="background-color:#e7f1ff; color:#0d6efd; padding:10px; text-align:right; border:1px solid #ccc;">معلومات الشركة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:8px; border:1px solid #ccc;">اسم الشركة</td><td style="padding:8px; border:1px solid #ccc;">${formData.get("company_name")}</td></tr>
+        <tr><td style="padding:8px; border:1px solid #ccc;">اسم المسؤول</td><td style="padding:8px; border:1px solid #ccc;">${formData.get("contact_name")}</td></tr>
+        <tr><td style="padding:8px; border:1px solid #ccc;">رقم عرض السعر</td><td style="padding:8px; border:1px solid #ccc;">${formData.get("quote_number")}</td></tr>
+        <tr><td style="padding:8px; border:1px solid #ccc;">تاريخ العرض</td><td style="padding:8px; border:1px solid #ccc;">${formData.get("quote_date")}</td></tr>
+        <tr><td style="padding:8px; border:1px solid #ccc;">اسم المندوب</td><td style="padding:8px; border:1px solid #ccc;">${formData.get("representative")}</td></tr>
+        <tr><td style="padding:8px; border:1px solid #ccc;">تاريخ التقديم المتوقع</td><td style="padding:8px; border:1px solid #ccc;">${formData.get("expected_date")}</td></tr>
+        <tr><td style="padding:8px; border:1px solid #ccc;">مقدمة العرض</td><td style="padding:8px; border:1px solid #ccc;">${formData.get("intro")}</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="color:#0d6efd; margin-top:30px;">تفاصيل المعدات</h3>
+    ${itemsHtml}
+
+    <div style="margin-top: 25px;">
+      <strong style="color:#0d6efd;">ملاحظات المندوب:</strong>
+      <p style="margin-top: 10px;">${formData.get("rep_notes") || "—"}</p>
+    </div>
+  </div>
+  `
+};
+
+
+    return emailjs
+      .send("service_uw08ur9", "template_2knqwyo", templateParams)
+      .then(() => {
+        showToast("تم إرسال عرض السعر بنجاح!");
+        form.reset();
+        localStorage.removeItem("quote_items");
+        document.getElementById("itemsTableBody").innerHTML = "";
+        addRow();
+      })
+      .catch((error) => {
+        showToast("حدث خطأ أثناء الإرسال: " + error.text, true);
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    enableFieldMemory();
+    loadTableFromLocalStorage();
+
+    const form = document.getElementById("quoteForm");
+    const sendBtn = document.querySelector(".btn-send");
+
+    if (form && sendBtn) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        sendBtn.disabled = true;
+        sendEmail(e).finally(() => {
+          sendBtn.disabled = false;
+        });
+      });
+    }
+  });
+</script>
+
+  </head>
+  <body>
+    <h2>استمارة طلب  تحضير عرض أسعار</h2>
+    <form id="quoteForm" novalidate>
+      <!-- معلومات الشركة -->
+      <section class="form-section">
+        <h5>معلومات الشركة</h5>
+        <div class="row g-3">
+          <div class="col-md-6 col-12">
+            <label for="company_name" class="form-label">اسم الشركة</label>
+            <input
+              type="text"
+              class="form-control"
+              id="company_name"
+              name="company_name"
+              required
+              autocomplete="organization"
+            />
+          </div>
+          <div class="col-md-6 col-12">
+            <label for="contact_name" class="form-label">اسم المسؤول</label>
+            <input
+              type="text"
+              class="form-control"
+              id="contact_name"
+              name="contact_name"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="col-md-4 col-12">
+            <label for="quote_number" class="form-label">رقم عرض السعر</label>
+            <input
+              type="text"
+              class="form-control"
+              id="quote_number"
+              name="quote_number"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <div class="col-md-4 col-12">
+            <label for="quote_date" class="form-label">تاريخ العرض</label>
+            <input
+              type="date"
+              class="form-control"
+              id="quote_date"
+              name="quote_date"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <div class="col-md-4 col-12">
+            <label for="representative" class="form-label">اسم المندوب</label>
+            <input
+              type="text"
+              class="form-control"
+              id="representative"
+              name="representative"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="col-md-6 col-12">
+            <label for="expected_date" class="form-label"
+              >تاريخ التقديم المتوقع</label
+            >
+            <input
+              type="date"
+              class="form-control"
+              id="expected_date"
+              name="expected_date"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <div class="col-md-6 col-12">
+            <label for="intro" class="form-label">مقدمة العرض</label>
+            <textarea
+              class="form-control"
+              id="intro"
+              name="intro"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- المعدات -->
+      <section class="form-section">
+        <h5>تفاصيل المعدات</h5>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle text-center">
+            <thead class="table-light">
+              <tr>
+                <th>Item</th>
+                <th>Part No</th>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Dis%</th>
+                <th>Currency</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-add mb-3" onclick="addRow()">
+          <i class="fas fa-plus"></i> إضافة صف جديد
+        </button>
+      </section>
+
+      <!-- ملاحظات -->
+      <section class="form-section">
+        <h5>ملاحظات</h5>
+      
+       
+        <div class="mb-3">
+          <label for="rep_notes" class="form-label">ملاحظات المندوب</label>
+          <textarea
+            class="form-control"
+            id="rep_notes"
+            name="rep_notes"
+            rows="2"
+          ></textarea>
+        </div>
+      </section>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-send">
+          <i class="fas fa-paper-plane"></i> إرسال عرض السعر
+        </button>
+      </div>
+    </form>
+
+    <!-- Toast message -->
+    <div id="toast" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
